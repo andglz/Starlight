@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ concert.title }} | STARLIGHT{% endblock %}
+{% block content %}
+<section class="detail-wrap">
+  <a class="back-link" href="{% url 'home' %}">← Volver a conciertos</a>
+  <div class="detail-layout">
+    <div class="detail-poster theme-{{ concert.visual_theme }} {% if concert.image_url %}has-image{% endif %}">
+      {% if concert.image_url %}<img src="{{ concert.image_url }}" alt="{{ concert.artist }}">{% else %}<span class="poster-star">✦</span><p>{{ concert.artist|upper }}</p><small>{{ concert.get_visual_theme_display|upper }}</small>{% endif %}
+    </div>
+    <div class="detail-content">
+      <p class="eyebrow">EXPERIENCIA EN VIVO</p><h1>{{ concert.title }}</h1>
+      <p class="detail-artist">{{ concert.artist }}</p>
+      <p class="detail-description">{{ concert.description }}</p>
+      <div class="detail-facts">
+        <div><span>FECHA Y HORA</span><strong>{{ concert.date|date:"d F Y · H:i" }}</strong></div>
+        <div><span>UBICACIÓN</span><strong>{{ concert.venue }}, {{ concert.city }}</strong></div>
+        <div><span>BOLETOS DISPONIBLES</span><strong>{{ concert.tickets_left }}</strong></div>
+      </div>
+      <div class="purchase-strip"><div><small>DESDE</small><strong>${{ concert.price }} <small>MXN</small></strong></div>
+        {% if concert.tickets_left > 0 %}<a class="button button-gold" href="{% url 'purchase' concert.pk %}">Comprar boletos ↗</a>{% else %}<span class="sold-out">AGOTADO</span>{% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

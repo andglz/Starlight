@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Crear cuenta | STARLIGHT{% endblock %}
+{% block content %}<section class="auth-section"><div class="auth-card"><span class="auth-star">✦</span><p class="eyebrow">TU PRÓXIMA NOCHE COMIENZA AQUÍ</p><h1>Crea tu cuenta</h1><p class="muted">Regístrate para guardar tus boletos y vivir la música.</p>
+<form method="post" class="site-form">{% csrf_token %}
+{% for field in form %}<label>{{ field.label }}{{ field }}{% if field.help_text %}<small class="help-text">{{ field.help_text|striptags }}</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</label>{% endfor %}
+<button class="button button-gold full" type="submit">Crear mi cuenta ↗</button></form>
+<p class="auth-switch">¿Ya tienes cuenta? <a href="{% url 'login' %}">Inicia sesión</a></p></div></section>{% endblock %}

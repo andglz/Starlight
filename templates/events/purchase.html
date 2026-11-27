@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Comprar boletos | STARLIGHT{% endblock %}
+{% block content %}<section class="form-page"><a class="back-link" href="{% url 'concert_detail' concert.pk %}">← Volver al evento</a><div class="form-card"><p class="eyebrow">RESERVA TU LUGAR</p><h1>Comprar boletos</h1><p class="muted">{{ concert.artist }} · {{ concert.title }}</p>
+<div class="order-summary"><span>Precio por boleto</span><strong>${{ concert.price }} MXN</strong><span>Disponibles</span><strong>{{ concert.tickets_left }}</strong></div>
+<form method="post" class="site-form">{% csrf_token %}{% for field in form %}<label>{{ field.label }}{{ field }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</label>{% endfor %}
+<p class="fine-print">Esta compra es una simulación académica. No se realizará ningún cobro.</p><button class="button button-gold full" type="submit">Confirmar compra simulada ↗</button></form></div></section>{% endblock %}

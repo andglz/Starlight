@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Iniciar sesión | STARLIGHT{% endblock %}
+{% block content %}<section class="auth-section"><div class="auth-card"><span class="auth-star">✦</span><p class="eyebrow">QUÉ BUENO TENERTE DE VUELTA</p><h1>Inicia sesión</h1><p class="muted">Entra para encontrar tu próximo momento especial.</p>
+{% if error %}<div class="form-error">{{ error }}</div>{% endif %}
+<form method="post" class="site-form">{% csrf_token %}
+<label>Nombre de usuario<input type="text" name="username" required autocomplete="username"></label>
+<label>Contraseña<input type="password" name="password" required autocomplete="current-password"></label>
+<button class="button button-gold full" type="submit">Entrar a STARLIGHT ↗</button></form>
+<p class="auth-switch">¿Aún no tienes cuenta? <a href="{% url 'register' %}">Regístrate</a></p></div></section>{% endblock %}

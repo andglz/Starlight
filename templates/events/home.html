@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}STARLIGHT | Vive la música{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-stars">✦　 ·　　 ✧　　　 ·　 ✦</div>
+  <p class="eyebrow">LA MÚSICA NOS ENCUENTRA</p>
+  <h1>Noches que<br><em>se vuelven eternas.</em></h1>
+  <p class="hero-copy">Descubre experiencias en vivo, encuentra tu próximo concierto y asegura tu lugar bajo las estrellas.</p>
+  <a class="button button-gold" href="#eventos">Explorar conciertos <span>↗</span></a>
+  <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+  <div class="hero-glow"></div>
+</section>
+
+<section class="section" id="eventos">
+  <div class="section-heading">
+    <div><p class="eyebrow">CALENDARIO EN VIVO</p><h2>Próximos conciertos</h2></div>
+    <span class="section-note">{{ concerts|length }} eventos disponibles</span>
+  </div>
+  {% if concerts %}
+  <div class="concert-grid">
+    {% for concert in concerts %}
+    <article class="concert-card">
+      <div class="concert-art theme-{{ concert.visual_theme }}">
+        {% if concert.image_url %}<img src="{{ concert.image_url }}" alt="{{ concert.artist }}">{% else %}
+          <span class="art-star">✦</span><span class="art-word">{{ concert.artist|upper }}</span><span class="art-sub">{{ concert.get_visual_theme_display|upper }}</span>
+        {% endif %}
+        <span class="art-date">{{ concert.date|date:"d M Y" }}</span>
+      </div>
+      <div class="concert-info">
+        <p class="card-kicker">{{ concert.city }} · {{ concert.venue }}</p>
+        <h3>{{ concert.title }}</h3><p class="artist-name">{{ concert.artist }}</p>
+        <div class="card-bottom"><strong>${{ concert.price }} <small>MXN / boleto</small></strong><a href="{% url 'concert_detail' concert.pk %}" class="text-link">Ver evento ↗</a></div>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state"><span>✧</span><h3>Pronto habrá nuevas fechas</h3><p>Estamos preparando los próximos eventos. Vuelve pronto.</p></div>
+  {% endif %}
+</section>
+<section class="quote-band"><span>✦</span><p>“Hay noches que no se cuentan, <em>se viven.</em>”</p><span>✦</span></section>
+{% endblock %}
