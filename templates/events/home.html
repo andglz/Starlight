@@ -13,16 +13,24 @@
 
 <section class="section" id="eventos">
   <div class="section-heading">
-    <div><p class="eyebrow">CALENDARIO EN VIVO</p><h2>Próximos conciertos</h2></div>
+    <div><p class="eyebrow">CALENDARIO EN VIVO</p><h2>{% if date_filtered %}Eventos en el periodo seleccionado{% else %}Próximos conciertos{% endif %}</h2></div>
     <span class="section-note">{{ concerts|length }} eventos disponibles</span>
   </div>
+  <p class="section-intro">Filtra la cartelera por los días que tienes disponibles y encuentra tu próxima noche en vivo.</p>
+  <form method="get" class="date-filter">
+    <div><label for="desde">Desde</label><input type="date" class="form-control" id="desde" name="desde" value="{{ start_date }}" required></div>
+    <div><label for="hasta">Hasta</label><input type="date" class="form-control" id="hasta" name="hasta" value="{{ end_date }}" min="{{ start_date }}" required></div>
+    <button class="button button-gold btn btn-warning" type="submit">Buscar eventos ↗</button>
+    {% if date_filtered %}<a class="button button-outline btn btn-outline-light" href="{% url 'home' %}#eventos">Limpiar fechas</a>{% endif %}
+  </form>
+  {% if date_error %}<p class="date-error">{{ date_error }}</p>{% endif %}
   {% if concerts %}
   <div class="concert-grid">
     {% for concert in concerts %}
     <article class="concert-card">
       <div class="concert-art theme-{{ concert.visual_theme }}">
         {% if concert.image_url %}<img src="{{ concert.image_url }}" alt="{{ concert.artist }}">{% else %}
-          <span class="art-star">✦</span><span class="art-word">{{ concert.artist|upper }}</span><span class="art-sub">{{ concert.get_visual_theme_display|upper }}</span>
+          <span class="art-star">✦</span><span class="art-word">{{ concert.artist|upper }}</span><span class="art-sub">{{ concert.get_visual_theme_display|upper }}</span><span class="art-edition">STΛRLIGHT · LIVE</span>
         {% endif %}
         <span class="art-date">{{ concert.date|date:"d M Y" }}</span>
       </div>
@@ -30,12 +38,14 @@
         <p class="card-kicker">{{ concert.city }} · {{ concert.venue }}</p>
         <h3>{{ concert.title }}</h3><p class="artist-name">{{ concert.artist }}</p>
         <div class="card-bottom"><strong>${{ concert.price }} <small>MXN / boleto</small></strong><a href="{% url 'concert_detail' concert.pk %}" class="text-link">Ver evento ↗</a></div>
+        <p class="availability-note">{% if concert.tickets_left > 0 %}{{ concert.tickets_left }} boletos disponibles{% else %}Boletos agotados{% endif %}</p>
+        {% if user.is_authenticated and concert.tickets_left > 0 %}<form method="post" action="{% url 'cart_add' concert.pk %}" class="card-cart-form">{% csrf_token %}<input type="hidden" name="next" value="{% url 'home' %}#eventos"><button type="submit" class="button button-outline full btn btn-outline-light">Agregar al carrito</button></form>{% endif %}
       </div>
     </article>
     {% endfor %}
   </div>
   {% else %}
-  <div class="empty-state"><span>✧</span><h3>Pronto habrá nuevas fechas</h3><p>Estamos preparando los próximos eventos. Vuelve pronto.</p></div>
+  <div class="empty-state"><span>✧</span><h3>{% if date_filtered %}No encontramos conciertos en esas fechas{% else %}Pronto habrá nuevas fechas{% endif %}</h3><p>{% if date_filtered %}Prueba con otro periodo para descubrir más eventos.{% else %}Estamos preparando los próximos eventos. Vuelve pronto.{% endif %}</p></div>
   {% endif %}
 </section>
 <section class="quote-band"><span>✦</span><p>“Hay noches que no se cuentan, <em>se viven.</em>”</p><span>✦</span></section>

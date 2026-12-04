@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Finalizar compra | STARLIGHT{% endblock %}
+{% block content %}
+<section class="form-page">
+  <a class="back-link" href="{% url 'cart_detail' %}">← Volver al carrito</a>
+  <div class="form-card checkout-card">
+    <p class="eyebrow">ÚLTIMO PASO</p><h1>Finalizar compra</h1>
+    <p class="muted">Completa tus datos para generar tu comprobante.</p>
+    <div class="order-summary">
+      {% for item in items %}
+        <span>{{ item.concert.artist }} · {{ item.concert.title }} × {{ item.quantity }}</span>
+        <strong>${{ item.subtotal|floatformat:2 }} MXN</strong>
+      {% endfor %}
+      <span class="summary-total">Total</span><strong class="summary-total">${{ cart.total|floatformat:2 }} MXN</strong>
+    </div>
+    <form method="post" class="site-form">{% csrf_token %}
+      {% for field in form %}<label>{{ field.label }}{{ field }}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</label>{% endfor %}
+      <p class="fine-print">Compra de demostración para un proyecto académico. No se realizará ningún cobro ni se solicitarán datos bancarios.</p>
+      <button class="button button-gold full" type="submit">Confirmar compra simulada ↗</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

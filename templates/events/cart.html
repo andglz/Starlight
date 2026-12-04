@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Mi carrito | STARLIGHT{% endblock %}
+{% block content %}
+<section class="cart-page">
+  <a class="back-link" href="{% url 'home' %}#eventos">← Continuar comprando</a>
+  <p class="eyebrow">TU SELECCIÓN</p><h1 class="page-title">Mi carrito</h1>
+  {% if items %}
+  <div class="cart-layout">
+    <div class="cart-items">
+      {% for item in items %}
+      <article class="cart-item">
+        <div class="cart-thumb theme-{{ item.concert.visual_theme }}">{% if item.concert.image_url %}<img src="{{ item.concert.image_url }}" alt="{{ item.concert.artist }}">{% else %}<span>✦</span>{% endif %}</div>
+        <div class="cart-item-info"><p class="card-kicker">{{ item.concert.artist }} · {{ item.concert.date|date:"d M Y, H:i" }}</p><h2>{{ item.concert.title }}</h2><p class="muted">{{ item.concert.venue }}, {{ item.concert.city }}</p><strong>${{ item.unit_price }} MXN por boleto</strong></div>
+        <div class="cart-item-controls">
+          <form method="post" action="{% url 'cart_update' item.pk %}" class="quantity-form">{% csrf_token %}<label for="quantity-{{ item.pk }}">Cantidad</label><input id="quantity-{{ item.pk }}" type="number" class="form-control" name="quantity" min="1" max="{{ item.concert.tickets_left }}" value="{{ item.quantity }}" required><button class="button button-outline btn btn-outline-light" type="submit">Actualizar</button></form>
+          <strong class="cart-line-total">${{ item.subtotal|floatformat:2 }} MXN</strong>
+          <form method="post" action="{% url 'cart_remove' item.pk %}" onsubmit="return confirm('¿Eliminar este evento del carrito?');">{% csrf_token %}<button class="remove-button btn btn-link" type="submit">Eliminar</button></form>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    <aside class="cart-summary"><p class="eyebrow">RESUMEN</p><h2>Tu compra</h2><div><span>Subtotal</span><strong>${{ cart.subtotal|floatformat:2 }} MXN</strong></div><div class="summary-total"><span>Total</span><strong>${{ cart.total|floatformat:2 }} MXN</strong></div><p class="fine-print">{{ items|length }} eventos diferentes. El total se calcula en el servidor con los precios guardados al agregar cada boleto.</p><a class="button button-gold full btn btn-warning" href="{% url 'cart_checkout' %}">Finalizar compra ↗</a><a class="button button-outline full" href="{% url 'home' %}#eventos">Continuar comprando</a></aside>
+  </div>
+  {% else %}<div class="empty-state cart-empty"><span>✧</span><h3>Tu carrito está vacío</h3><p>Explora los conciertos disponibles y agrega tus boletos favoritos.</p><a class="button button-gold" href="{% url 'home' %}#eventos">Explorar conciertos ↗</a></div>{% endif %}
+</section>
+{% endblock %}

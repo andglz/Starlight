@@ -63,3 +63,18 @@ class PurchaseForm(forms.Form):
         max_value=10,
         widget=forms.NumberInput(attrs={"min": "1", "max": "10", "value": "1"}),
     )
+
+
+class CheckoutForm(forms.Form):
+    buyer_name = forms.CharField(
+        label="Nombre completo", max_length=150,
+        widget=forms.TextInput(attrs={"placeholder": "Tu nombre completo", "autocomplete": "name"}),
+    )
+    buyer_email = forms.EmailField(
+        label="Correo electrónico",
+        widget=forms.EmailInput(attrs={"placeholder": "correo@ejemplo.com", "autocomplete": "email"}),
+    )
+    buyer_phone = forms.CharField(
+        label="Teléfono (opcional)", required=False, max_length=30,
+        widget=forms.TextInput(attrs={"placeholder": "Tu número de teléfono", "autocomplete": "tel"}),
+    )

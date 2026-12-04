@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Comprobante de compra | STARLIGHT{% endblock %}
+{% block content %}
+<section class="form-page receipt-page">
+  <div class="form-card receipt-card">
+    <p class="eyebrow">STARLIGHT · COMPROBANTE</p>
+    <h1>¡Compra registrada!</h1>
+    <p class="muted">Este comprobante corresponde a una compra simulada; no es un boleto de acceso ni confirma un evento real.</p>
+    <div class="receipt-reference"><span>Folio de compra</span><strong>{{ checkout.reference }}</strong></div>
+    <div class="order-summary">
+      <span>Comprador</span><strong>{{ checkout.buyer_name }}</strong>
+      <span>Correo</span><strong>{{ checkout.buyer_email }}</strong>
+      {% if checkout.buyer_phone %}<span>Teléfono</span><strong>{{ checkout.buyer_phone }}</strong>{% endif %}
+      <span>Fecha</span><strong>{{ checkout.created_at|date:"d/m/Y H:i" }}</strong>
+    </div>
+    <h2 class="receipt-heading">Detalle de la compra</h2>
+    <div class="receipt-lines">
+      {% for order in checkout.orders.all %}
+      <div class="receipt-line"><div><strong>{{ order.concert.title }}</strong><small>{{ order.concert.artist }} · {{ order.concert.date|date:"d/m/Y H:i" }}</small><small>{{ order.quantity }} boleto(s) × ${{ order.concert.price }} MXN</small></div><strong>${{ order.total|floatformat:2 }} MXN</strong></div>
+      {% endfor %}
+    </div>
+    <div class="receipt-total"><span>Total</span><strong>${{ checkout.total|floatformat:2 }} MXN</strong></div>
+    <div class="receipt-actions no-print"><button class="button button-gold" type="button" onclick="window.print()">Imprimir / Guardar PDF</button><a class="button button-outline" href="{% url 'home' %}">Volver al inicio</a></div>
+  </div>
+</section>
+<style>
+.receipt-reference{display:grid;gap:5px;padding:16px;margin:18px 0;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:12px;overflow-wrap:anywhere}.receipt-reference span,.receipt-line small{color:var(--muted);font-size:12px}.receipt-reference strong{font-size:13px}.receipt-heading{font:600 19px 'Playfair Display',serif;margin:24px 0 12px}.receipt-lines{display:grid;gap:12px}.receipt-line{display:flex;justify-content:space-between;gap:18px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}.receipt-line div{display:grid;gap:4px}.receipt-line>strong{white-space:nowrap}.receipt-total{display:flex;justify-content:space-between;padding:18px 0;font-size:19px}.receipt-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}.receipt-actions .button{flex:1;text-align:center}
+@media print{body{background:#fff!important;color:#111!important}.navbar,.footer,.messages-wrap,.back-link,.no-print,.star-noise{display:none!important}.form-page{padding:0!important}.form-card{max-width:100%!important;box-shadow:none!important;border:0!important;background:#fff!important;color:#111!important}.muted,.receipt-reference span,.receipt-line small{color:#555!important}.receipt-reference{background:#fff!important;border-color:#ccc!important}.receipt-line{border-color:#ddd!important}.receipt-line strong,.receipt-total,.form-card h1,.receipt-heading{color:#111!important}}
+</style>
+{% endblock %}

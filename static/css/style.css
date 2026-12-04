@@ -22,3 +22,49 @@
 .theme-noir .art-star,.theme-noir .poster-star{color:#d9e0e8}
 .detail-poster.theme-editorial p,.detail-poster.theme-heritage p,.detail-poster.theme-regional p{z-index:1;text-align:center;padding:0 24px}
 .concert-art .art-word,.concert-art .art-star,.concert-art .art-sub,.detail-poster .poster-star,.detail-poster p,.detail-poster small{z-index:1}
+
+
+/* Sprint 4: filtro de fechas y carrito */
+.date-filter{display:flex;align-items:end;gap:13px;flex-wrap:wrap;padding:20px;margin:0 0 28px;background:rgba(16,26,45,.78);border:1px solid var(--line)}
+.date-filter>div{display:grid;gap:6px;min-width:190px;flex:1}.date-filter label,.quantity-form label{font-size:11px;color:#d6deea}.date-filter input,.quantity-form input{background:#0a1323;border:1px solid #2a3a53;border-radius:3px;padding:12px;color:#f5f2ed;font:13px "DM Sans",sans-serif;color-scheme:dark}.date-error{color:#ffaaa9;font-size:12px}.card-cart-form{margin-top:13px}.card-cart-form .button{padding:10px}.detail-actions{display:flex;gap:10px;flex-wrap:wrap}.detail-actions form{margin:0}.cart-page{max-width:1160px;margin:0 auto;padding:50px 25px 90px}.cart-page>.page-title{margin:0 0 30px}.cart-layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:25px;align-items:start}.cart-items{display:grid;gap:14px}.cart-item{display:grid;grid-template-columns:115px minmax(0,1fr) auto;gap:18px;align-items:center;padding:18px;background:rgba(16,26,45,.82);border:1px solid var(--line)}.cart-thumb{height:125px;position:relative;display:grid;place-items:center;background:#172944;overflow:hidden;color:var(--gold);font-size:30px}.cart-thumb img{position:absolute;width:100%;height:100%;object-fit:cover}.cart-item-info h2{font:500 22px "Playfair Display",serif;margin:3px 0}.cart-item-info>strong{color:var(--gold2);font-size:12px}.cart-item-controls{display:grid;justify-items:end;gap:10px}.quantity-form{display:flex;align-items:end;gap:7px;flex-wrap:wrap;justify-content:end}.quantity-form label{display:grid;gap:5px}.quantity-form input{width:75px;padding:10px}.quantity-form .button{padding:10px 12px}.cart-line-total{color:var(--gold2);font-size:15px}.remove-button{border:0;background:none;color:#e49b9b;font:11px "DM Sans",sans-serif;cursor:pointer;text-decoration:underline}.cart-summary{padding:23px;background:rgba(16,26,45,.9);border:1px solid rgba(216,189,130,.28);position:sticky;top:100px}.cart-summary h2{font:500 26px "Playfair Display",serif;margin:0 0 20px}.cart-summary>div{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}.cart-summary>div strong{color:var(--text)}.cart-summary .summary-total{font-size:15px;color:var(--text)}.cart-summary .summary-total strong{font-size:19px;color:var(--gold2)}.cart-summary .fine-print{line-height:1.6;margin:15px 0 20px}.cart-empty{margin-top:20px}.cart-empty .button{margin-top:10px}
+@media(max-width:850px){.cart-layout{grid-template-columns:1fr}.cart-summary{position:static}}
+@media(max-width:620px){.cart-page{padding:35px 18px 65px}.cart-item{grid-template-columns:82px 1fr;gap:12px}.cart-thumb{height:100px}.cart-item-controls{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}.quantity-form{justify-content:start}.date-filter{align-items:stretch}.date-filter>div{min-width:100%}.detail-actions{display:grid}.detail-actions>*{width:100%}.detail-actions .button{width:100%}}
+
+
+/* Identidades visuales adicionales de artistas para STARLIGHT */
+.concert-art.theme-rebelde,.detail-poster.theme-rebelde{background:linear-gradient(135deg,#4c2028 0%,#20151f 48%,#080b13 100%)}
+.theme-rebelde:before{content:"";position:absolute;inset:15px;border:1px solid rgba(235,192,151,.55);background:repeating-linear-gradient(90deg,transparent 0 34px,rgba(255,255,255,.035) 35px 36px)}
+.theme-rebelde .art-word,.theme-rebelde p{font-family:"Playfair Display",serif;letter-spacing:3px;color:#f4d9c2}
+.concert-art.theme-sierreno,.detail-poster.theme-sierreno{background:radial-gradient(ellipse at 50% 20%,#71806b 0,#293d37 42%,#101a1c 85%)}
+.theme-sierreno:before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,transparent 42%,rgba(221,211,169,.13) 43%,transparent 44%),linear-gradient(25deg,transparent 58%,rgba(221,211,169,.1) 59%,transparent 60%)}
+.theme-sierreno .art-word,.theme-sierreno p{font-family:"Playfair Display",serif;letter-spacing:4px;color:#e8e3ce}
+.concert-art.theme-feroz,.detail-poster.theme-feroz{background:radial-gradient(circle at 50% 45%,#9a4c22 0,#45251f 38%,#10101a 82%)}
+.theme-feroz:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(120deg,transparent 0 28px,rgba(255,177,93,.11) 29px 31px)}
+.theme-feroz .art-word,.theme-feroz p{color:#ffe0ad;letter-spacing:4px;text-shadow:0 0 20px #d47b36}
+.concert-art.theme-panter,.detail-poster.theme-panter{background:linear-gradient(145deg,#242b3a,#10131d 60%,#05070d)}
+.theme-panter:before{content:"";position:absolute;inset:12px;border:1px solid rgba(151,177,205,.5);clip-path:polygon(0 0,100% 0,100% 82%,50% 100%,0 82%);background:linear-gradient(145deg,rgba(93,127,167,.2),transparent)}
+.theme-panter .art-word,.theme-panter p{color:#d9e4f0;letter-spacing:5px}
+.concert-art.theme-barron,.detail-poster.theme-barron{background:radial-gradient(ellipse at 50% 30%,#8a6b39,#3c3025 48%,#100f13 86%)}
+.theme-barron:before{content:"";position:absolute;inset:18px;border:3px double rgba(237,211,151,.55);border-radius:50%}
+.theme-barron .art-word,.theme-barron p{font-family:"Playfair Display",serif;color:#f2dfb5;letter-spacing:2px}
+.concert-art.theme-personal,.detail-poster.theme-personal{background:linear-gradient(160deg,#d6c5a6 0,#786d63 35%,#282a31 100%)}
+.theme-personal:before{content:"";position:absolute;left:12%;right:12%;top:15%;bottom:15%;border-left:1px solid rgba(255,255,255,.55);border-right:1px solid rgba(255,255,255,.55)}
+.theme-personal .art-word,.theme-personal p{color:#fff8e9;letter-spacing:6px;text-shadow:0 2px 15px #333}
+.concert-art.theme-sinaloa,.detail-poster.theme-sinaloa{background:linear-gradient(180deg,#9aa7a0 0%,#465b59 42%,#172b31 100%)}
+.theme-sinaloa:before{content:"";position:absolute;inset:0;background:linear-gradient(155deg,transparent 0 48%,rgba(8,22,25,.45) 49% 100%);clip-path:polygon(0 65%,22% 38%,40% 60%,66% 24%,100% 58%,100% 100%,0 100%)}
+.theme-sinaloa .art-word,.theme-sinaloa p{font-family:"Playfair Display",serif;color:#f0eee1;letter-spacing:3px}
+.concert-art.theme-olivas,.detail-poster.theme-olivas{background:radial-gradient(circle at 50% 35%,#633a4a,#2a1b2a 52%,#090b14 88%)}
+.theme-olivas:before{content:"";position:absolute;inset:14px;border:1px solid rgba(230,194,157,.5);box-shadow:inset 0 0 35px rgba(211,164,134,.12)}
+.theme-olivas .art-word,.theme-olivas p{font-family:"Playfair Display",serif;color:#f1d6bd;letter-spacing:3px}
+.concert-art.theme-komander,.detail-poster.theme-komander{background:linear-gradient(135deg,#252a30,#080a0f 55%,#4b5158)}
+.theme-komander:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 17px,rgba(222,230,236,.06) 18px 19px)}
+.theme-komander .art-word,.theme-komander p{color:#e2e6e9;letter-spacing:5px}
+.concert-art.theme-cardenales,.detail-poster.theme-cardenales{background:radial-gradient(ellipse at 50% 30%,#7c2633,#351b2a 48%,#0b0c14 88%)}
+.theme-cardenales:before{content:"";position:absolute;inset:17px;border:1px solid rgba(236,197,150,.6);outline:1px solid rgba(236,197,150,.22);outline-offset:5px}
+.theme-cardenales .art-word,.theme-cardenales p{font-family:"Playfair Display",serif;color:#f2d8bd;letter-spacing:3px}
+.concert-art.theme-tercer,.detail-poster.theme-tercer{background:linear-gradient(180deg,#7894a0 0%,#354e62 45%,#111d2b 100%)}
+.theme-tercer:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 100%,rgba(221,190,130,.22),transparent 55%),linear-gradient(0deg,rgba(7,15,27,.7),transparent 60%)}
+.theme-tercer .art-word,.theme-tercer p{color:#f1e6ce;letter-spacing:4px}
+.art-edition{position:absolute;z-index:2;bottom:17px;left:0;right:0;text-align:center;font-size:8px;letter-spacing:3px;color:rgba(255,255,255,.68)}
+.section-intro{color:var(--muted);font-size:13px;margin:-12px 0 20px}.availability-note{font-size:10px;color:var(--muted);margin:9px 0 0;letter-spacing:.4px}
+@media(max-width:620px){.art-edition{bottom:12px}}
