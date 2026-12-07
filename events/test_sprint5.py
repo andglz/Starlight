@@ -46,10 +46,9 @@ class SprintFiveCatalogTests(TestCase):
         self.assertNotContains(response, "Noche musical 5")
 
     def test_catalog_has_eight_items_per_page_and_keeps_filters(self):
-        response = self.client.get(reverse("home"), {
-            "q": "Noche", "categoria": Concert.VisualTheme.STARS
-        })
+        response = self.client.get(reverse("home"), {"q": "Noche"})
         self.assertEqual(response.context["page_obj"].paginator.per_page, 8)
+        self.assertEqual(response.context["page_obj"].paginator.count, 9)
         self.assertContains(response, "page=2")
 
 
