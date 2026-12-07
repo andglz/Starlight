@@ -1,12 +1,16 @@
 {% extends "base.html" %}{% block title %}Dashboard | STARLIGHT{% endblock %}
-{% block content %}<section class="section dashboard-section"><div class="dashboard-top"><div><p class="eyebrow">CENTRO DE CONTROL</p><h1 class="page-title">Dashboard administrativo</h1><p class="muted">Resumen general de STARLIGHT.</p></div><a class="button button-gold" href="{% url 'concert_create' %}">＋ Nuevo concierto</a></div>
-<div class="stats-grid">
-<div class="stat-card"><span>CONCIERTOS</span><strong>{{ concert_count }}</strong><small>{{ upcoming_count }} próximos</small></div>
-<div class="stat-card"><span>USUARIOS</span><strong>{{ user_count }}</strong><small>Cuentas registradas</small></div>
-<div class="stat-card"><span>ÓRDENES</span><strong>{{ order_count }}</strong><small>Compras realizadas</small></div>
-<div class="stat-card"><span>BOLETOS VENDIDOS</span><strong>{{ tickets_sold }}</strong><small>Reservas simuladas</small></div>
-</div>
-<div class="dashboard-panel"><div class="panel-heading"><div><p class="eyebrow">ACTIVIDAD RECIENTE</p><h2>Últimas compras</h2></div><a class="text-link" href="{% url 'concert_list' %}">Administrar conciertos ↗</a></div>
-{% if recent_orders %}<div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Concierto</th><th>Boletos</th><th>Total</th><th>Fecha</th></tr></thead><tbody>{% for order in recent_orders %}<tr><td>{{ order.user.username }}</td><td>{{ order.concert.title }}</td><td>{{ order.quantity }}</td><td>${{ order.total }}</td><td>{{ order.created_at|date:"d/m/Y" }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="muted table-empty">Todavía no hay compras registradas.</p>{% endif %}</div>
-<div class="quick-actions"><a href="{% url 'concert_list' %}"><span>✦</span><div><strong>Gestionar conciertos</strong><small>Consultar, editar y eliminar eventos</small></div><b>↗</b></a><a href="{% url 'concert_create' %}"><span>＋</span><div><strong>Registrar concierto</strong><small>Agregar un nuevo evento al catálogo</small></div><b>↗</b></a></div>
+{% block content %}
+<section class="section dashboard-section">
+  <div class="dashboard-top"><div><p class="eyebrow">CENTRO DE CONTROL</p><h1 class="page-title">Dashboard administrativo</h1><p class="muted">Resumen general de STARLIGHT y disponibilidad de boletos.</p></div><a class="button button-gold" href="{% url 'concert_create' %}">＋ Nuevo concierto</a></div>
+  <div class="stats-grid stats-grid-six">
+    <div class="stat-card"><span>CONCIERTOS</span><strong>{{ concert_count }}</strong><small>{{ upcoming_count }} próximos</small></div>
+    <div class="stat-card"><span>CATEGORÍAS</span><strong>{{ category_count }}</strong><small>Diseños registrados</small></div>
+    <div class="stat-card"><span>BOLETOS DISPONIBLES</span><strong>{{ available_tickets }}</strong><small>Existencias actuales</small></div>
+    <div class="stat-card"><span>STOCK BAJO / AGOTADO</span><strong>{{ low_stock }}</strong><small>Conciertos con 5 o menos</small></div>
+    <div class="stat-card"><span>USUARIOS</span><strong>{{ user_count }}</strong><small>Cuentas registradas</small></div>
+    <div class="stat-card"><span>COMPRAS</span><strong>{{ order_count }}</strong><small>{{ tickets_sold }} boletos vendidos</small></div>
+  </div>
+  <div class="dashboard-panel"><div class="panel-heading"><div><p class="eyebrow">ACTIVIDAD RECIENTE</p><h2>Últimas compras</h2></div><a class="text-link" href="{% url 'concert_list' %}">Administrar conciertos ↗</a></div>
+  {% if recent_orders %}<div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Concierto</th><th>Boletos</th><th>Total</th><th>Fecha</th></tr></thead><tbody>{% for order in recent_orders %}<tr><td>{{ order.user.username }}</td><td>{{ order.concert.title }}</td><td>{{ order.quantity }}</td><td>${{ order.total }}</td><td>{{ order.created_at|date:"d/m/Y" }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p class="muted table-empty">Todavía no hay compras registradas.</p>{% endif %}</div>
+  <div class="quick-actions"><a href="{% url 'concert_list' %}"><span>✦</span><div><strong>Gestionar conciertos</strong><small>Consultar, editar y eliminar eventos</small></div><b>↗</b></a><a href="{% url 'concert_create' %}"><span>＋</span><div><strong>Registrar concierto</strong><small>Agregar un nuevo evento al catálogo</small></div><b>↗</b></a></div>
 </section>{% endblock %}
