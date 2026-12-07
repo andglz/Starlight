@@ -7,21 +7,22 @@
   <h1>Noches que<br><em>se vuelven eternas.</em></h1>
   <p class="hero-copy">Descubre experiencias en vivo, encuentra tu próximo concierto y asegura tu lugar bajo las estrellas.</p>
   <a class="button button-gold" href="#eventos">Explorar conciertos <span>↗</span></a>
-  <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
-  <div class="hero-glow"></div>
+  <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div><div class="hero-glow"></div>
 </section>
 
 <section class="section" id="eventos">
   <div class="section-heading">
     <div><p class="eyebrow">CALENDARIO EN VIVO</p><h2>{% if date_filtered %}Eventos en el periodo seleccionado{% else %}Próximos conciertos{% endif %}</h2></div>
-    <span class="section-note">{{ concerts|length }} eventos disponibles</span>
+    <span class="section-note">{{ page_obj.paginator.count }} eventos encontrados</span>
   </div>
-  <p class="section-intro">Filtra la cartelera por los días que tienes disponibles y encuentra tu próxima noche en vivo.</p>
-  <form method="get" class="date-filter">
-    <div><label for="desde">Desde</label><input type="date" class="form-control" id="desde" name="desde" value="{{ start_date }}" required></div>
-    <div><label for="hasta">Hasta</label><input type="date" class="form-control" id="hasta" name="hasta" value="{{ end_date }}" min="{{ start_date }}" required></div>
-    <button class="button button-gold btn btn-warning" type="submit">Buscar eventos ↗</button>
-    {% if date_filtered %}<a class="button button-outline btn btn-outline-light" href="{% url 'home' %}#eventos">Limpiar fechas</a>{% endif %}
+  <p class="section-intro">Busca por artista o concierto, filtra por categoría y encuentra tu próxima noche en vivo.</p>
+  <form method="get" class="catalog-filter">
+    <div class="search-field"><label for="q">Buscar concierto</label><input class="form-control" id="q" name="q" type="search" placeholder="Nombre del concierto o artista..." value="{{ search_value }}"></div>
+    <div><label for="categoria">Categoría</label><select class="form-select" id="categoria" name="categoria"><option value="">Todas las categorías</option>{% for value,label in categories %}<option value="{{ value }}" {% if category_value == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    <div><label for="desde">Desde</label><input type="date" class="form-control" id="desde" name="desde" value="{{ start_date }}"></div>
+    <div><label for="hasta">Hasta</label><input type="date" class="form-control" id="hasta" name="hasta" value="{{ end_date }}" min="{{ start_date }}"></div>
+    <button class="button button-gold" type="submit">Aplicar filtros ↗</button>
+    {% if filters_active %}<a class="button button-outline" href="{% url 'home' %}#eventos">Limpiar</a>{% endif %}
   </form>
   {% if date_error %}<p class="date-error">{{ date_error }}</p>{% endif %}
   {% if concerts %}
@@ -39,13 +40,18 @@
         <h3>{{ concert.title }}</h3><p class="artist-name">{{ concert.artist }}</p>
         <div class="card-bottom"><strong>${{ concert.price }} <small>MXN / boleto</small></strong><a href="{% url 'concert_detail' concert.pk %}" class="text-link">Ver evento ↗</a></div>
         <p class="availability-note">{% if concert.tickets_left > 0 %}{{ concert.tickets_left }} boletos disponibles{% else %}Boletos agotados{% endif %}</p>
-        {% if user.is_authenticated and concert.tickets_left > 0 %}<form method="post" action="{% url 'cart_add' concert.pk %}" class="card-cart-form">{% csrf_token %}<input type="hidden" name="next" value="{% url 'home' %}#eventos"><button type="submit" class="button button-outline full btn btn-outline-light">Agregar al carrito</button></form>{% endif %}
+        {% if user.is_authenticated and concert.tickets_left > 0 %}<form method="post" action="{% url 'cart_add' concert.pk %}" class="card-cart-form">{% csrf_token %}<input type="hidden" name="next" value="{% url 'home' %}#eventos"><button type="submit" class="button button-outline full">Agregar al carrito</button></form>{% endif %}
       </div>
     </article>
     {% endfor %}
   </div>
+  <nav class="pagination-wrap" aria-label="Paginación">
+    {% if page_obj.has_previous %}<a class="page-link" href="?q={{ search_value|urlencode }}&categoria={{ category_value|urlencode }}&desde={{ start_date }}&hasta={{ end_date }}&page={{ page_obj.previous_page_number }}#eventos">← Anterior</a>{% else %}<span class="page-link disabled">← Anterior</span>{% endif %}
+    <span class="page-indicator">Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a class="page-link" href="?q={{ search_value|urlencode }}&categoria={{ category_value|urlencode }}&desde={{ start_date }}&hasta={{ end_date }}&page={{ page_obj.next_page_number }}#eventos">Siguiente →</a>{% else %}<span class="page-link disabled">Siguiente →</span>{% endif %}
+  </nav>
   {% else %}
-  <div class="empty-state"><span>✧</span><h3>{% if date_filtered %}No encontramos conciertos en esas fechas{% else %}Pronto habrá nuevas fechas{% endif %}</h3><p>{% if date_filtered %}Prueba con otro periodo para descubrir más eventos.{% else %}Estamos preparando los próximos eventos. Vuelve pronto.{% endif %}</p></div>
+  <div class="empty-state"><span>✧</span><h3>No encontramos conciertos</h3><p>Prueba con otro nombre, categoría o periodo para descubrir más eventos.</p><a class="button button-outline" href="{% url 'home' %}#eventos">Ver todos los conciertos</a></div>
   {% endif %}
 </section>
 <section class="quote-band"><span>✦</span><p>“Hay noches que no se cuentan, <em>se viven.</em>”</p><span>✦</span></section>
