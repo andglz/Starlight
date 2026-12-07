@@ -1,8 +1,10 @@
 from django import forms
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
+from django.db.models import Sum
 from django.utils import timezone
-from .models import Concert
+from .models import Concert, TicketOrder
+
 
 class RegisterForm(UserCreationForm):
     email = forms.EmailField(required=True, label="Correo electrónico")
@@ -53,6 +55,14 @@ class ConcertForm(forms.ModelForm):
         value = self.cleaned_data["capacity"]
         if value < 1:
             raise forms.ValidationError("Debe existir al menos un boleto.")
+        if self.instance and self.instance.pk:
+            sold = TicketOrder.objects.filter(concert=self.instance).aggregate(
+                total=Sum("quantity")
+            )["total"] or 0
+            if value < sold:
+                raise forms.ValidationError(
+                    f"No puedes reducir la capacidad por debajo de los {sold} boletos ya vendidos."
+                )
         return value
 
 
