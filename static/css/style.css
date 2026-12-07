@@ -68,3 +68,12 @@
 .art-edition{position:absolute;z-index:2;bottom:17px;left:0;right:0;text-align:center;font-size:8px;letter-spacing:3px;color:rgba(255,255,255,.68)}
 .section-intro{color:var(--muted);font-size:13px;margin:-12px 0 20px}.availability-note{font-size:10px;color:var(--muted);margin:9px 0 0;letter-spacing:.4px}
 @media(max-width:620px){.art-edition{bottom:12px}}
+
+/* Sprint 5: catálogo con búsqueda, categorías y paginación */
+.catalog-filter{display:grid;grid-template-columns:minmax(220px,2fr) repeat(3,minmax(130px,1fr)) auto auto;gap:12px;align-items:end;padding:20px;margin:0 0 28px;background:linear-gradient(135deg,rgba(20,34,56,.96),rgba(11,19,34,.94));border:1px solid rgba(216,189,130,.22);box-shadow:0 16px 45px rgba(0,0,0,.16)}
+.catalog-filter>div{display:grid;gap:6px;min-width:0}.catalog-filter label{font-size:10px;letter-spacing:1px;color:#d6deea;text-transform:uppercase}.catalog-filter input,.catalog-filter select{min-height:43px;background:#0a1323!important;border:1px solid #2a3a53!important;border-radius:3px!important;color:#f5f2ed!important;font:12px "DM Sans",sans-serif!important;color-scheme:dark}.catalog-filter .button{min-height:43px;padding:10px 15px;white-space:nowrap}
+.pagination-wrap{display:flex;align-items:center;justify-content:center;gap:18px;margin:34px 0 8px}.page-link{padding:10px 16px;border:1px solid rgba(216,189,130,.35);color:var(--gold2);font-size:11px;border-radius:3px}.page-link:hover{background:rgba(216,189,130,.12);color:white}.page-link.disabled{opacity:.35}.page-indicator{font-size:11px;color:var(--muted)}
+.stats-grid-six{grid-template-columns:repeat(3,1fr)}.stats-grid-six .stat-card{position:relative;overflow:hidden}.stats-grid-six .stat-card:after{content:"✦";position:absolute;right:17px;top:12px;color:rgba(216,189,130,.17);font-size:28px}
+.message{border-radius:6px;padding:14px 18px;box-shadow:0 8px 24px rgba(0,0,0,.12)}.concert-card{border-radius:9px}.concert-art{height:225px}.concert-info{padding:22px}.button{border-radius:5px}
+@media(max-width:1050px){.catalog-filter{grid-template-columns:repeat(3,minmax(0,1fr))}.catalog-filter .search-field{grid-column:span 2}}
+@media(max-width:620px){.catalog-filter{grid-template-columns:1fr;padding:15px}.catalog-filter .search-field{grid-column:auto}.pagination-wrap{gap:9px}.page-link{padding:9px 11px}.stats-grid-six{grid-template-columns:repeat(2,1fr)}}
