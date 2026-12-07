@@ -5,10 +5,12 @@ from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.models import User
-from django.db import transaction
-from django.db.models import Sum, Count
-from django.views.decorators.http import require_POST
 from django.core.exceptions import ValidationError
+from django.core.paginator import Paginator
+from django.db import transaction
+from django.db.models import Sum, Count, Q, F, Value
+from django.db.models.functions import Coalesce
+from django.views.decorators.http import require_POST
 from django.utils.dateparse import parse_date
 from django.http import HttpResponseForbidden
 from django.shortcuts import get_object_or_404, redirect, render
@@ -32,9 +34,13 @@ def staff_required(view_func):
 def home(request):
     start_value = request.GET.get("desde", "").strip()
     end_value = request.GET.get("hasta", "").strip()
-    concerts = Concert.objects.all()
-    date_error = None
+    search_value = request.GET.get("q", "").strip()
+    category_value = request.GET.get("categoria", "").strip()
+    concerts = Concert.objects.annotate(
+        sold=Coalesce(Sum("orders__quantity"), Value(0))
+    ).prefetch_related("orders")
 
+    date_error = None
     if start_value or end_value:
         start_date = parse_date(start_value) if start_value else None
         end_date = parse_date(end_value) if end_value else None
@@ -45,16 +51,30 @@ def home(request):
             date_error = "La fecha final no puede ser anterior a la fecha inicial."
             concerts = concerts.none()
         else:
-            concerts = concerts.filter(date__date__range=(start_date, end_date)).order_by("date")
+            concerts = concerts.filter(date__date__range=(start_date, end_date))
     else:
-        concerts = concerts.filter(date__gte=timezone.now()).order_by("date")
+        concerts = concerts.filter(date__gte=timezone.now())
+
+    if search_value:
+        concerts = concerts.filter(Q(title__icontains=search_value) | Q(artist__icontains=search_value))
+    if category_value:
+        concerts = concerts.filter(visual_theme=category_value)
+
+    concerts = concerts.order_by("date")
+    paginator = Paginator(concerts, 8)
+    page_obj = paginator.get_page(request.GET.get("page"))
 
     return render(request, "events/home.html", {
-        "concerts": concerts,
+        "concerts": page_obj,
+        "page_obj": page_obj,
+        "categories": Concert.VisualTheme.choices,
+        "search_value": search_value,
+        "category_value": category_value,
         "start_date": start_value,
         "end_date": end_value,
         "date_error": date_error,
         "date_filtered": bool(start_value or end_value),
+        "filters_active": bool(search_value or category_value or start_value or end_value),
     })
 
 
@@ -115,9 +135,7 @@ def purchase(request, pk):
                 messages.error(request, f"Solo quedan {available} boletos disponibles.")
             else:
                 total = concert.price * quantity
-                order = TicketOrder.objects.create(
-                    user=request.user, concert=concert, quantity=quantity, total=total
-                )
+                order = TicketOrder.objects.create(user=request.user, concert=concert, quantity=quantity, total=total)
                 messages.success(request, f"Compra simulada realizada. Tu folio es #{order.pk}.")
                 return redirect("my_tickets")
     return render(request, "events/purchase.html", {"concert": concert, "form": form})
@@ -206,28 +224,20 @@ def cart_checkout(request):
     if not items:
         messages.info(request, "Tu carrito está vacío.")
         return redirect("cart_detail")
-
     form = CheckoutForm(request.POST or None)
     if request.method == "POST" and form.is_valid():
         try:
             with transaction.atomic():
-                # Bloquea los conciertos mientras se valida la disponibilidad y se registra el pedido.
-                locked_items = list(
-                    CartItem.objects.select_for_update().filter(cart=cart).select_related("concert")
-                )
+                locked_items = list(CartItem.objects.select_for_update().filter(cart=cart).select_related("concert"))
                 if not locked_items:
                     messages.error(request, "Tu carrito está vacío.")
                     return redirect("cart_detail")
-
                 for item in locked_items:
                     concert = Concert.objects.select_for_update().get(pk=item.concert_id)
                     sold = TicketOrder.objects.filter(concert=concert).aggregate(total=Sum("quantity"))["total"] or 0
                     available = max(concert.capacity - sold, 0)
                     if concert.date < timezone.now() or item.quantity > available:
-                        raise ValidationError(
-                            f"No se pudo completar la compra de {concert.title}. Boletos disponibles: {available}."
-                        )
-
+                        raise ValidationError(f"No se pudo completar la compra de {concert.title}. Boletos disponibles: {available}.")
                 checkout = Checkout.objects.create(
                     user=request.user,
                     buyer_name=form.cleaned_data["buyer_name"],
@@ -236,11 +246,8 @@ def cart_checkout(request):
                 )
                 for item in locked_items:
                     TicketOrder.objects.create(
-                        user=request.user,
-                        checkout=checkout,
-                        concert=item.concert,
-                        quantity=item.quantity,
-                        total=item.unit_price * item.quantity,
+                        user=request.user, checkout=checkout, concert=item.concert,
+                        quantity=item.quantity, total=item.unit_price * item.quantity,
                     )
                 cart.items.all().delete()
             messages.success(request, "¡Tu compra simulada se registró correctamente!")
@@ -248,7 +255,6 @@ def cart_checkout(request):
         except ValidationError as exc:
             messages.error(request, " ".join(exc.messages))
             return redirect("cart_detail")
-
     items = cart.items.select_related("concert")
     return render(request, "events/checkout.html", {"cart": cart, "items": items, "form": form})
 
@@ -256,17 +262,24 @@ def cart_checkout(request):
 @login_required
 def checkout_receipt(request, reference):
     checkout = get_object_or_404(
-        Checkout.objects.prefetch_related("orders__concert"),
-        reference=reference,
-        user=request.user,
+        Checkout.objects.prefetch_related("orders__concert"), reference=reference, user=request.user
     )
     return render(request, "events/receipt.html", {"checkout": checkout})
 
 
 @staff_required
 def dashboard(request):
+    inventory = Concert.objects.annotate(
+        sold=Coalesce(Sum("orders__quantity"), Value(0))
+    )
+    stock_rows = list(inventory.values("capacity", "sold"))
+    available_tickets = sum(max(row["capacity"] - row["sold"], 0) for row in stock_rows)
+    low_stock = sum(1 for row in stock_rows if max(row["capacity"] - row["sold"], 0) <= 5)
     context = {
         "concert_count": Concert.objects.count(),
+        "category_count": Concert.objects.values("visual_theme").distinct().count(),
+        "available_tickets": available_tickets,
+        "low_stock": low_stock,
         "user_count": User.objects.count(),
         "order_count": TicketOrder.objects.count(),
         "tickets_sold": TicketOrder.objects.aggregate(total=Sum("quantity"))["total"] or 0,
@@ -278,7 +291,7 @@ def dashboard(request):
 
 @staff_required
 def concert_list(request):
-    concerts = Concert.objects.annotate(sold=Sum("orders__quantity")).order_by("date")
+    concerts = Concert.objects.annotate(sold=Coalesce(Sum("orders__quantity"), Value(0))).order_by("date")
     return render(request, "events/concert_list.html", {"concerts": concerts})
 
 
