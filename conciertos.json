@@ -1,0 +1,240 @@
+[
+{
+  "model": "events.concert",
+  "pk": 1,
+  "fields": {
+    "title": "Agradecido",
+    "artist": "Los Nuevos Rebeldes",
+    "venue": "Estadio Mobil Park",
+    "city": "Tijuana",
+    "date": "2026-12-19T04:00:00Z",
+    "description": "Una noche de m├║sica norte├▒a para cantar los temas favoritos del p├║blico.",
+    "price": "450.00",
+    "capacity": 500,
+    "image_url": "https://m.media-amazon.com/images/I/91FZWLw-8JL.jpg",
+    "visual_theme": "rebelde",
+    "created_at": "2026-11-30T23:40:54.874Z"
+  }
+},
+{
+  "model": "events.concert",
+  "pk": 2,
+  "fields": {
+    "title": "Mi vida en vida",
+    "artist": "Remmy Valenzuela",
+    "venue": "Palenque",
+    "city": "Tijuana",
+    "date": "2026-12-26T04:00:00Z",
+    "description": "Presentaci├│n en vivo .",
+    "price": "500.00",
+    "capacity": 500,
+    "image_url": "https://images.genius.com/e3045292601e663b49be6ea183ba56f5.300x300x1.jpg",
+    "visual_theme": "sierreno",
+    "created_at": "2026-11-30T23:40:54.882Z"
+  }
+},
+{
+  "model": "events.concert",
+  "pk": 3,
+  "fields": {
+    "title": "Grupo Feroz: En concierto",
+    "artist": "Grupo Feroz",
+    "venue": "Foro Starlight",
+    "city": "Tijuana",
+    "date": "2027-01-02T04:00:00Z",
+    "description": "Evento de ejemplo con una propuesta regional llena de energ├¡a.\n\nAVISO: fecha, sede y precio ficticios para demostraci├│n acad├®mica; deben editarse antes de publicar como evento real.",
+    "price": "550.00",
+    "capacity": 500,
+    "image_url": "",
+    "visual_theme": "feroz",
+    "created_at": "2026-11-30T23:40:54.889Z"
+  }
+},
+{
+  "model": "events.concert",
+  "pk": 4,
+  "fields": {
+    "title": "Punto y aparte",
+    "artist": "El Panter B├®lico",
+    "venue": "Plaza monumental",
+    "city": "Tijuana",
+    "date": "2027-01-09T04:00:00Z",
+    "description": "Musica norte├▒a en vivo.",
+    "price": "600.00",
+    "capacity": 500,
+    "image_url": "https://images.genius.com/b317b785139c9d49bf448b525ad28daa.300x300x1.png",
+    "visual_theme": "panter",
+    "created_at": "2026-11-30T23:40:54.898Z"
+  }
+},
+{
+  "model": "events.concert",
+  "pk": 5,
+  "fields": {
+    "title": "Surcando el camino",
+    "artist": "Los Hijos de Barr├│n",
+    "venue": "Auditorio municipal",
+    "city": "Tijuana",
+    "date": "2027-01-16T04:00:00Z",
+    "description": "Una velada de m├║sica sinaloense .",
+    "price": "650.00",
+    "capacity": 500,
+    "image_url": "https://www.buenamusica.com/media/fotos/discos/h/hijos-de-barron/hijos-de-barron_surcando-el-camino.jpg",
+    "visual_theme": "barron",
+    "created_at": "2026-11-30T23:40:54.903Z"
+  }
+},
+{
+  "model": "events.concert",
+  "pk": 6,
+  "fields": {
+    "title": "Corridos con clase",
+    "artist": "Clase Personal",
+    "venue": "Plaza monumental",
+    "city": "Tijuana",
+    "date": "2027-01-23T04:00:00Z",
+    "description": "Regional mexicano.",
+    "price": "700.00",
+    "capacity": 500,
+    "image_url": "https://i.audiomack.com/clase-personal/a9c6b120b6.webp?width=400",
+    "visual_theme": "personal",
+    "created_at": "2026-11-30T23:40:54.908Z"
+  }
+},
+{
+  "model": "events.concert",
+  "pk": 7,
+  "fields": {
+    "title": "Tres botes",
+    "artist": "Perdidos de Sinaloa",
+    "venue": "Auditorio municipal",
+    "city": "Tijuana",
+    "date": "2027-01-30T04:00:00Z",
+    "description": "Una noche inspirada en el sonido de la sierra sinaloense.",
+    "price": "750.00",
+    "capacity": 500,
+    "image_url": "https://www.saps.com.mx/wp-content/uploads/2017/12/perdidos_de_sinaloa_-1024x538.jpg",
+    "visual_theme": "sinaloa",
+    "created_at": "2026-11-30T23:40:54.915Z"
+  }
+},
+{
+  "model": "events.concert",
+  "pk": 8,
+  "fields": {
+    "title": "V1VO",
+    "artist": "Alfredo Olivas",
+    "venue": "Palenque",
+    "city": "Tijuana",
+    "date": "2027-02-06T04:00:00Z",
+    "description": "Evento de musica regional mexicano cuyo estilo se caracteriza por la fusi├│n del norte├▒o, el corrido y la ranchera.",
+    "price": "800.00",
+    "capacity": 500,
+    "image_url": "https://mexico.quadratin.com.mx/www/wp-content/uploads/2025/03/Ya-V1vo-el-nuevo-album-de-Alfredito-Olivas-1160x700.jpg",
+    "visual_theme": "olivas",
+    "created_at": "2026-11-30T23:40:54.919Z"
+  }
+},
+{
+  "model": "events.concert",
+  "pk": 9,
+  "fields": {
+    "title": "El katch",
+    "artist": "El Komander",
+    "venue": "Estadio Mobil Park",
+    "city": "Tijuana",
+    "date": "2027-02-13T04:00:00Z",
+    "description": "Musica de narcocorrido y el movimiento alterado, un estilo que fusiona el corrido tradicional con elementos modernos del norte├▒o y la banda.",
+    "price": "850.00",
+    "capacity": 500,
+    "image_url": "https://i.musicaimg.com/letras/250x250/el-komander.jpg",
+    "visual_theme": "komander",
+    "created_at": "2026-11-30T23:40:54.924Z"
+  }
+},
+{
+  "model": "events.concert",
+  "pk": 10,
+  "fields": {
+    "title": "El juramento",
+    "artist": "Cardenales de Nuevo Le├│n",
+    "venue": "Plaza monumental",
+    "city": "Tijuana",
+    "date": "2027-02-20T04:00:00Z",
+    "description": "Agrupaci├│n de m├║sica norte├▒a originaria de Monterrey, Nuevo Le├│n.",
+    "price": "900.00",
+    "capacity": 500,
+    "image_url": "https://cdn-images.dzcdn.net/images/artist/8ba1b6948617c9855038e948c7ea0b48/200x200-000000-80-0-0.jpg",
+    "visual_theme": "cardenales",
+    "created_at": "2026-11-30T23:40:54.929Z"
+  }
+},
+{
+  "model": "events.concert",
+  "pk": 11,
+  "fields": {
+    "title": "Underground",
+    "artist": "T3R Elemento",
+    "venue": "Palenque",
+    "city": "Tijuana",
+    "date": "2027-02-27T04:00:00Z",
+    "description": "Musica regional.",
+    "price": "950.00",
+    "capacity": 500,
+    "image_url": "https://lastfm-img.freetls.fastly.net/i/u/300x300/afb88489a0f212351bd84948caa4c297.jpg",
+    "visual_theme": "tercer",
+    "created_at": "2026-11-30T23:40:54.932Z"
+  }
+},
+{
+  "model": "events.concert",
+  "pk": 13,
+  "fields": {
+    "title": "Star",
+    "artist": "Tombochio",
+    "venue": "Palenque",
+    "city": "Tijuana, Baja California",
+    "date": "2026-12-26T04:00:00Z",
+    "description": "Tombochio mezcla norte├▒o culichi con R&B lo-fi y letras ├¡ntimas de amor y superaci├│n. Su energ├¡a fresca y desenfadada convierte cada show en una fiesta con alma.",
+    "price": "350.00",
+    "capacity": 300,
+    "image_url": "https://elpaisdelosjovenes.com/wp-content/uploads/2026/05/tombochio-alcanza-nuevas-alturas-con-su-nuevo-album-star-el-pais-de-los-jovenes.webp",
+    "visual_theme": "stars",
+    "created_at": "2026-12-03T01:28:09.119Z"
+  }
+},
+{
+  "model": "events.concert",
+  "pk": 14,
+  "fields": {
+    "title": "Play ball",
+    "artist": "Edicion especial",
+    "venue": "Estadio Mobil Park",
+    "city": "Tijuana, Baja California",
+    "date": "2026-12-16T04:00:00Z",
+    "description": "Edici├│n Especial es un grupo de m├║sica mexicana (norte├▒a) formado en 2013 en Culiac├ín, Sinaloa, por los primos Arturo Villa y Cristian Valenzuela Villa.",
+    "price": "700.00",
+    "capacity": 400,
+    "image_url": "https://cdn-images.dzcdn.net/images/cover/c52b83cf6e9b1816c1fa692970266e40/120x120-000000-80-0-0.jpg",
+    "visual_theme": "editorial",
+    "created_at": "2026-12-03T01:30:39.108Z"
+  }
+},
+{
+  "model": "events.concert",
+  "pk": 15,
+  "fields": {
+    "title": "Noche sin fin",
+    "artist": "Herencia de grandes",
+    "venue": "Plaza monumental",
+    "city": "Tijuana, Baja California",
+    "date": "2026-12-10T08:00:00Z",
+    "description": "Herencia de Grandes es un quinteto de sierre├▒o-norte├▒o originario de Culiac├ín",
+    "price": "550.00",
+    "capacity": 300,
+    "image_url": "https://t2.genius.com/unsafe/150x150/https://images.genius.com/1eb1cc293037e5a0e1d69a37b90751b9.300x300x1.jpg",
+    "visual_theme": "heritage",
+    "created_at": "2026-12-03T01:32:58.084Z"
+  }
+}
+]
